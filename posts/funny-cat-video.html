@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我家猫咪的一天（真实但搞笑） | Millay Blog</title>
+    <meta name="description" content="记录一只白胖猫的日常：称重、霸占打印机、监工……这都是真实发生的事。">
+    <meta name="author" content="Millay">
+
+    <meta property="og:title" content="我家猫咪的一天（真实但搞笑）">
+    <meta property="og:description" content="记录一只白胖猫的日常：称重、霸占打印机、监工……这都是真实发生的事。">
+    <meta property="og:type" content="article">
+
+    <style>
+        :root {
+            --primary: #051c2c;
+            --accent: #ff6b35;
+            --accent2: #ffd166;
+            --bg: #ffffff;
+            --bg-warm: #fdf6ee;
+            --text: #051c2c;
+            --text-secondary: #5a6872;
+            --border: #e8eaed;
+            --shadow: rgba(5, 28, 44, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .site-header a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .site-header a:hover { color: var(--accent); }
+        .site-header span { color: var(--border); }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #fff8f0 0%, #fff3e0 50%, #ffecd2 100%);
+            text-align: center;
+            padding: 64px 24px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '🐱';
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.06;
+            top: -20px;
+            right: -20px;
+            animation: floatPaw 6s ease-in-out infinite;
+        }
+        @keyframes floatPaw {
+            0%, 100% { transform: rotate(-10deg) translateY(0); }
+            50% { transform: rotate(10deg) translateY(-15px); }
+        }
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+        .hero-sub {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 24px;
+        }
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== SCENES ===== */
+        .scenes { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+        .scene {
+            margin-bottom: 72px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .scene.visible { opacity: 1; transform: translateY(0); }
+
+        .scene-number {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .scene-number .num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .scene-number .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scene h2 {
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .scene-time {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* ===== PHOTO FRAME ===== */
+        .photo-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+            margin: 24px 0;
+            background: #f5f0e8;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .photo-frame:hover img { transform: scale(1.03); }
+
+        .photo-frame .caption-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.72));
+            padding: 48px 24px 20px;
+            color: white;
+        }
+        .caption-overlay .caption-text {
+            font-size: clamp(15px, 2.5vw, 18px);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .caption-overlay .caption-sub {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        /* ===== PLACEHOLDER (no image yet) ===== */
+        .photo-placeholder {
+            position: relative;
+            border-radius: 20px;
+            border: 3px dashed #e0d0c0;
+            background: #fdf8f3;
+            aspect-ratio: 16/10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 24px 0;
+            color: #b0a090;
+        }
+        .photo-placeholder .ph-icon { font-size: 48px; }
+        .photo-placeholder .ph-text { font-size: 14px; font-weight: 600; }
+        .photo-placeholder .ph-hint { font-size: 12px; opacity: 0.7; }
+
+        /* ===== NARRATOR BUBBLE ===== */
+        .narrator {
+            position: relative;
+            background: var(--bg-warm);
+            border-left: 4px solid var(--accent2);
+            border-radius: 0 16px 16px 0;
+            padding: 20px 24px;
+            margin: 16px 0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .narrator::before {
+            content: '🎬';
+            position: absolute;
+            left: -14px;
+            top: 16px;
+            font-size: 20px;
+        }
+        .narrator strong { color: var(--accent); }
+
+        /* ===== DIALOG ===== */
+        .dialog-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin: 12px 0;
+        }
+        .dialog-row.right { flex-direction: row-reverse; }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: #f5f0e8;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .dialog-row:not(.right) .bubble {
+            background: #f0f0f0;
+            border-bottom-left-radius: 4px;
+        }
+        .dialog-row.right .bubble {
+            background: #fff3e0;
+            border-bottom-right-radius: 4px;
+            text-align: right;
+        }
+        .bubble .speaker {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        /* ===== STATS CARD ===== */
+        .stats-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 28px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .stats-card .stats-title {
+            font-size: 11px;
+            letter-spacing: 3px;
+            opacity: 0.6;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .stat-item { text-align: center; }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent2);
+            display: block;
+        }
+        .stat-label { font-size: 11px; opacity: 0.6; margin-top: 4px; }
+
+        /* ===== REACTION STRIP ===== */
+        .reaction-strip {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+        .reaction {
+            background: #f5f0e8;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 14px;
+            animation: popIn 0.4s ease backwards;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== DIVIDER ===== */
+        .scene-divider {
+            text-align: center;
+            color: #ccc;
+            font-size: 20px;
+            letter-spacing: 8px;
+            margin: 8px 0 48px;
+        }
+
+        /* ===== ENDING ===== */
+        .ending {
+            text-align: center;
+            padding: 64px 24px;
+            background: linear-gradient(135deg, #fff8f0, #ffecd2);
+            border-radius: 24px;
+            margin-top: 24px;
+        }
+        .ending h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .ending p {
+            color: var(--text-secondary);
+            max-width: 400px;
+            margin: 0 auto 24px;
+            font-size: 15px;
+        }
+        .credits {
+            font-size: 12px;
+            color: #b0a090;
+            line-height: 2.2;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 999;
+            transition: width 0.1s linear;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-value { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Header -->
+<header class="site-header">
+    <a href="../index.html">← 首页</a>
+    <span>/</span>
+    <a href="#">生活随笔</a>
+    <span>/</span>
+    <span style="color: var(--text); font-size:14px">猫咪日常</span>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-tag">🐾 真实记录</div>
+    <h1>我家猫咪的一天<br>（真实但搞笑）</h1>
+    <p class="hero-sub">
+        一只白胖猫，用行动证明了：<br>
+        <strong>任何物体都可以是床，任何时刻都可以称重后躺平。</strong>
+    </p>
+    <div class="hero-meta">
+        <span>📅 2026年5月</span>
+        <span>⏱ 3 个场景</span>
+        <span>🐱 1 只猫</span>
+    </div>
+</div>
+
+<!-- Scenes -->
+<div class="scenes">
+
+    <!-- ===== SCENE 1 ===== -->
+    <div class="scene" id="scene1">
+        <div class="scene-number">
+            <div class="num">1</div>
+            <div class="label">Scene 01 · 早晨 08:47</div>
+        </div>
+        <h2>称重日记：看秤后的人生顿悟</h2>
+        <p class="scene-time">地点：客厅地板 · 体重秤旁</p>
+
+        <!-- 照片区：替换 src 为你的实际图片路径 -->
+        <div class="photo-frame">
+            <img src="../assets/cat-scale.jpg" alt="猫咪躺在体重秤旁边" onerror="this.parentElement.classList.add('img-err')">
+            <div class="caption-overlay">
+                <div class="caption-text">秤：你来了</div>
+                <div class="caption-sub">猫：我看了一眼，决定躺下</div>
+            </div>
+        </div>
+
+        <div class="narrator">
+            每天早晨，体重秤都在角落里<strong>静静等待</strong>。<br>
+            猫咪走过去，看了一眼数字，<strong>沉默了三秒</strong>，<br>
+            然后仰面朝天躺在旁边——<br>
+            这是一种无声的抗议，也是一种彻底的接受。<br><br>
+            <em>"数字看完了，那就躺下消化一下这个信息。"</em>
+        </div>
+
+        <div class="dialog-row">
+            <div class="avatar">⚖️</div>
+            <div class="bubble">
+                <div class="speaker">体重秤</div>
+                ……（数字闪烁）
+            </div>
+        </div>
+        <div class="dialog-row right">
+            <div class="avatar">🐱</div>
+            <div class="bubble">
+                <div class="speaker">猫咪</div>
+                好的。我接受这个现实。<br>
+                （随即四脚朝天）
+            </div>
+        </div>
+        <div class="dialog-row">
+            <div class="avatar">🧑</div>
+            <div class="bubble">
+                <div class="speaker">铲屎官</div>
+                你……是要减肥还是放弃了？
+            </div>
+        </div>
+        <div class="dialog-row right">
+            <div class="avatar">🐱</div>
+            <div class="bubble">
+                <div class="speaker">猫咪</div>
+                放弃了。但以一种很优雅的姿势。
+            </div>
+        </div>
+
+        <div class="stats-card">
+            <div class="stats-title">📊 本次称重数据报告</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value">0 秒</span>
+                    <div class="stat-label">在秤上站立时长</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">3 秒</span>
+                    <div class="stat-label">沉默思考时长</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">∞</span>
+                    <div class="stat-label">旁边躺平时长</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reaction-strip">
+            <div class="reaction" style="animation-delay:0.1s">😂 太真实了</div>
+            <div class="reaction" style="animation-delay:0.2s">🐾 猫生哲学</div>
+            <div class="reaction" style="animation-delay:0.3s">⚖️ 秤的尊严</div>
+            <div class="reaction" style="animation-delay:0.4s">🛋️ 地板即是床</div>
+        </div>
+    </div>
+
+    <div class="scene-divider">· · · · ·</div>
+
+    <!-- ===== SCENE 2 ===== -->
+    <div class="scene" id="scene2">
+        <div class="scene-number">
+            <div class="num">2</div>
+            <div class="label">Scene 02 · 下午 14:23</div>
+        </div>
+        <h2>HP打印机的新用途：猫床</h2>
+        <p class="scene-time">地点：书房 · HP激光打印机</p>
+
+        <div class="photo-frame">
+            <img src="../assets/cat-printer-1.jpg" alt="猫咪趴在打印机上睡觉" onerror="this.parentElement.classList.add('img-err')">
+            <div class="caption-overlay">
+                <div class="caption-text">HP官网没有提到这个功能</div>
+                <div class="caption-sub">但猫咪自己发现了</div>
+            </div>
+        </div>
+
+        <div class="narrator">
+            打印机本是用来<strong>打印文件</strong>的。<br>
+            但这只猫发现，它的顶部恰好<strong>温热、平坦、海拔适中</strong>——<br>
+            于是默默爬上去，四肢自然垂下，<br>
+            像一块刚从烤箱取出的、<strong>白色流动的面团</strong>。<br><br>
+            此后，这台打印机再也没有顺利完成过一次打印任务。
+        </div>
+
+        <div class="dialog-row">
+            <div class="avatar">🖨️</div>
+            <div class="bubble">
+                <div class="speaker">HP打印机</div>
+                我有一个打印任务——
+            </div>
+        </div>
+        <div class="dialog-row right">
+            <div class="avatar">🐱</div>
+            <div class="bubble">
+                <div class="speaker">猫咪</div>
+                （已睡着）
+            </div>
+        </div>
+        <div class="dialog-row">
+            <div class="avatar">🖨️</div>
+            <div class="bubble">
+                <div class="speaker">HP打印机</div>
+                ……好的。明天再说。
+            </div>
+        </div>
+
+        <div class="narrator">
+            铲屎官上网搜索"如何让猫咪离开打印机"，<br>
+            搜索结果第一条是：<strong>买一台新打印机，旧的留给猫。</strong><br><br>
+            <em>这个建议，出乎意料地有道理。</em>
+        </div>
+
+        <div class="reaction-strip">
+            <div class="reaction" style="animation-delay:0.1s">🖨️ 打印机：我不是床</div>
+            <div class="reaction" style="animation-delay:0.2s">😴 猫：是的你是</div>
+            <div class="reaction" style="animation-delay:0.3s">🔥 余热加热服务</div>
+            <div class="reaction" style="animation-delay:0.4s">📄 今日打印：0份</div>
+        </div>
+    </div>
+
+    <div class="scene-divider">· · · · ·</div>
+
+    <!-- ===== SCENE 3 ===== -->
+    <div class="scene" id="scene3">
+        <div class="scene-number">
+            <div class="num">3</div>
+            <div class="label">Scene 03 · 傍晚 18:05</div>
+        </div>
+        <h2>佛系监工：眼睛闭着，全都看在心里</h2>
+        <p class="scene-time">地点：书房 · 打印机顶部（同上）· 三星显示器旁</p>
+
+        <div class="photo-frame">
+            <img src="../assets/cat-printer-2.jpg" alt="猫咪闭眼坐在打印机上监工" onerror="this.parentElement.classList.add('img-err')">
+            <div class="caption-overlay">
+                <div class="caption-text">领导今天状态很好</div>
+                <div class="caption-sub">虽然全程没睁眼</div>
+            </div>
+        </div>
+
+        <div class="narrator">
+            傍晚，铲屎官开始对着显示器工作。<br>
+            猫咪<strong>端坐在打印机上</strong>，位置恰好比显示器低半个头——<br>
+            眼睛微闭，表情平静，<br>
+            但整个气场清晰地传达着一句话：<br><br>
+            <strong>"我在看着你，即使你看不出来。"</strong>
+        </div>
+
+        <div class="dialog-row">
+            <div class="avatar">🧑</div>
+            <div class="bubble">
+                <div class="speaker">铲屎官</div>
+                你在干什么？
+            </div>
+        </div>
+        <div class="dialog-row right">
+            <div class="avatar">🐱</div>
+            <div class="bubble">
+                <div class="speaker">猫咪</div>
+                监工。
+            </div>
+        </div>
+        <div class="dialog-row">
+            <div class="avatar">🧑</div>
+            <div class="bubble">
+                <div class="speaker">铲屎官</div>
+                你眼睛都闭着……
+            </div>
+        </div>
+        <div class="dialog-row right">
+            <div class="avatar">🐱</div>
+            <div class="bubble">
+                <div class="speaker">猫咪</div>
+                心里亮着呢。<br>继续干活。
+            </div>
+        </div>
+
+        <div class="narrator">
+            一小时后，铲屎官因为摸鱼被猫咪用爪子碰了一下。<br>
+            至今无法解释<strong>闭着眼睛的猫是如何判断出这个时机的</strong>。<br><br>
+            <em>玄学。</em>
+        </div>
+
+        <div class="stats-card">
+            <div class="stats-title">📊 今日工作绩效评估（猫咪视角）</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value">C+</span>
+                    <div class="stat-label">铲屎官效率评分</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">3次</span>
+                    <div class="stat-label">发现摸鱼行为</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">100%</span>
+                    <div class="stat-label">监工出勤率</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reaction-strip">
+            <div class="reaction" style="animation-delay:0.1s">👁️ 第六感在线</div>
+            <div class="reaction" style="animation-delay:0.2s">😤 高冷领导</div>
+            <div class="reaction" style="animation-delay:0.3s">🪑 打印机办公椅</div>
+            <div class="reaction" style="animation-delay:0.4s">📺 三星显示器背景</div>
+        </div>
+    </div>
+
+    <!-- ===== ENDING ===== -->
+    <div class="ending scene" id="ending">
+        <div style="font-size: 64px; margin-bottom: 16px; animation: floatPaw 3s ease-in-out infinite;">🐾</div>
+        <h3>全剧终</h3>
+        <p>
+            这只猫今天又度过了<strong>充实的一天</strong>：<br>
+            研究了体重，霸占了打印机，监督了工作。<br>
+            晚饭后，它找到了一个新的床——<br>
+            铲屎官的腿。
+        </p>
+        <div class="credits">
+            主演：白胖猫 · 一名<br>
+            特别出演：HP打印机 · 体重秤<br>
+            受害者：铲屎官 · 全程<br>
+            <br>
+            本片素材均为真实记录，未经任何演技加工。<br>
+            <em>猫咪无需表演，因为它本身就是表演。</em>
+        </div>
+    </div>
+
+</div><!-- /scenes -->
+
+<footer>
+    <p>© 2026 Millay Blog · <a href="../index.html">返回首页</a></p>
+</footer>
+
+<script>
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const total = document.body.scrollHeight - window.innerHeight;
+        const pct = total > 0 ? (scrolled / total) * 100 : 0;
+        document.getElementById('progressBar').style.width = pct + '%';
+    });
+
+    // Scroll-triggered fade-in for scenes
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scene').forEach(el => observer.observe(el));
+
+    // Handle broken images gracefully
+    document.querySelectorAll('.photo-frame').forEach(frame => {
+        const img = frame.querySelector('img');
+        if (!img) return;
+        img.addEventListener('error', () => {
+            // Replace with placeholder if image missing
+            const alt = img.getAttribute('alt') || '猫咪照片';
+            frame.innerHTML = `
+                <div style="
+                    height:100%; display:flex; flex-direction:column;
+                    align-items:center; justify-content:center;
+                    gap:12px; background:#fdf8f3; color:#b0a090;
+                ">
+                    <div style="font-size:56px">🐱</div>
+                    <div style="font-size:15px; font-weight:600">${alt}</div>
+                    <div style="font-size:12px; opacity:0.7">将照片放入 assets/ 文件夹后即可显示</div>
+                </div>
+            `;
+        });
+    });
+</script>
+
+</body>
+</html>
